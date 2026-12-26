@@ -27,7 +27,7 @@ a:hover{color:var(--brand-dark)}
 .button:focus-visible{outline-color:var(--ink)}
 /* photo banners: the painter stays on the left, the words sit on the bare wall */
 .banner{position:relative;background:#b9b0a6}
-.banner>img{width:100%;height:clamp(560px,56vw,860px);object-fit:cover;object-position:left bottom}
+.banner>img,.banner>picture>img{width:100%;height:clamp(560px,56vw,860px);object-fit:cover;object-position:left bottom}
 .banner .words{position:absolute;top:0;bottom:0;left:46%;right:var(--edge);display:flex;flex-direction:column;justify-content:center;max-width:640px;color:#2b2927}
 .banner h1{color:#2b2927}
 .banner h2{margin:.5em 0 .9em;font-size:clamp(1.25rem,2.2vw,1.75rem);color:#8f2305}
@@ -57,7 +57,7 @@ a:hover{color:var(--brand-dark)}
 .banner.about>img{height:clamp(660px,61vw,1100px);object-position:left 35%}
 .banner.about .words{left:51%;font-size:1rem}
 @media(max-width:1100px){
- .banner>img,.banner.about>img{height:auto;aspect-ratio:4/3;object-position:18% bottom}
+ .banner>img,.banner>picture>img,.banner.about>img{height:auto;aspect-ratio:4/3;object-position:18% bottom}
  .banner .words,.banner.about .words{position:static;max-width:none;padding:34px var(--edge) 44px;background:var(--stone);font-size:inherit}
 }
 @media(max-width:820px){
@@ -68,4 +68,17 @@ a:hover{color:var(--brand-dark)}
  .contact{min-height:0}
  .contact .details{padding-left:var(--edge)}
  .contact>img{max-height:none;aspect-ratio:4/5}
+}
+/* phones held upright: the words sit on the wall, above the painter */
+@media(max-width:700px) and (orientation:portrait){
+ .banner.home{overflow:hidden}
+ .banner.home>picture>img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 100%}
+ .banner.home .words{position:relative;inset:auto;background:none;padding:30px var(--edge) 91vw}
+ .contact{position:relative;display:block;min-height:178vw;overflow:hidden}
+ .contact>img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-position:62% 100%}
+ .contact::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(30,32,18,.62),rgba(30,32,18,.5) 45%,rgba(30,32,18,0) 62%)}
+ .contact .details{position:relative;z-index:2;padding:30px var(--edge) 0;color:#fff}
+ .contact h1{margin-bottom:.3em}
+ .contact h1,.contact .details a{color:#fff}
+ .contact .details p{margin-bottom:.7em}
 }

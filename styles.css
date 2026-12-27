@@ -22,8 +22,8 @@ a:hover{color:var(--brand)}
 .nav a{padding:11px 15px;border-radius:3px;text-decoration:none;color:var(--grey);line-height:1.4}
 .nav a:hover{background:var(--stone);color:var(--ink)}
 .nav a[aria-current]{background:var(--logo);color:#fff;font-weight:500}
-.button{display:inline-block;background:var(--brand);color:#fff;padding:14px 24px;border-radius:3px;text-decoration:none;font-weight:500;margin-top:12px}
-.button:hover{background:var(--brand-dark);color:#fff}
+.button{display:inline-block;background:var(--logo);color:#fff;padding:14px 24px;border-radius:3px;text-decoration:none;font-weight:600;margin-top:12px}
+.button:hover{background:var(--brand);color:#fff}
 .button:focus-visible{outline-color:var(--ink)}
 /* photo banners: the painter stays on the left, the words sit on the bare wall */
 .banner{position:relative;background:#b9b0a6}

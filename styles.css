@@ -1,17 +1,17 @@
 @font-face{font-family:Montserrat;src:url(fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Roboto;src:url(fonts/roboto.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--brand:#d13a10;--brand-dark:#a92d0a;--ink:#3b3937;--grey:#5f5c59;--stone:#efeeec;--foot:#3f3e3d;--edge:clamp(20px,5vw,64px);--wide:1180px}
+:root{--logo:#ff3600;--brand:#d13a10;--brand-dark:#a92d0a;--ink:#3b3937;--grey:#5f5c59;--stone:#efeeec;--foot:#3f3e3d;--edge:clamp(20px,5vw,64px);--wide:1180px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--grey);font:400 1.0625rem/1.65 Roboto,Arial,sans-serif}
 img{display:block;max-width:100%;height:auto}
-h1,h2,h3{font-family:Montserrat,Arial,sans-serif;font-weight:700;line-height:1.15;margin:0;text-wrap:balance;color:var(--brand)}
+h1,h2,h3{font-family:Montserrat,Arial,sans-serif;font-weight:700;line-height:1.15;margin:0;text-wrap:balance;color:var(--logo)}
 h1{font-size:clamp(2.1rem,5vw,3.6rem);letter-spacing:-.015em}
 h2{font-size:clamp(1.6rem,3vw,2.25rem)}
 h3{font-size:1.4rem}
 p{margin:0 0 1em;max-width:62ch}
-a{color:var(--brand)}
-a:hover{color:var(--brand-dark)}
+a{color:var(--logo)}
+a:hover{color:var(--brand)}
 :focus-visible{outline:3px solid var(--brand);outline-offset:3px}
 .skip{position:absolute;left:-999px;top:8px;background:#fff;padding:10px 16px;z-index:5}
 .skip:focus{left:8px}
@@ -30,7 +30,7 @@ a:hover{color:var(--brand-dark)}
 .banner>img,.banner>picture>img{width:100%;height:clamp(560px,56vw,860px);object-fit:cover;object-position:left bottom}
 .banner .words{position:absolute;top:0;bottom:0;left:46%;right:var(--edge);display:flex;flex-direction:column;justify-content:center;max-width:640px;color:#2b2927}
 .banner h1{color:#2b2927}
-.banner h2{margin:.5em 0 .9em;font-size:clamp(1.25rem,2.2vw,1.75rem);color:#8f2305}
+.banner h2{margin:.5em 0 .9em;font-size:clamp(1.25rem,2.2vw,1.75rem);color:var(--logo)}
 .banner .words p:last-of-type{margin-bottom:.4em}
 .banner .button{align-self:flex-start}
 .section{padding-block:clamp(48px,7vw,96px)}

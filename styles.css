@@ -36,6 +36,7 @@ a:hover{color:var(--brand)}
 .section{padding-block:clamp(48px,7vw,96px)}
 .intro{max-width:760px}
 .intro h1{margin-bottom:.45em}
+.intro .area{color:var(--ink);font-size:1.1875rem;margin:1.1em 0 0}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px)}
 .pair h2{margin:22px 0 8px;font-size:1.5rem}
 .pair img{width:100%;aspect-ratio:10/7;object-fit:cover}

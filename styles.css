@@ -127,3 +127,18 @@ a:hover{color:var(--brand)}
  .contact .details{padding:28px var(--edge)}
  .contact>img{aspect-ratio:auto;height:100%;min-height:48vw;max-height:none}
 }
+/* About Us: white words on the freshly painted green */
+@media(min-width:1101px){
+ .banner.about>picture>img{height:clamp(660px,61vw,1500px);object-position:center 75%}
+ .banner.about .words{left:55.5%}
+ .banner.about h1{font-size:clamp(2.1rem,3.7vw,3.4rem)}
+}
+@media(min-width:1101px),(orientation:landscape) and (max-width:1100px) and (max-height:500px){
+ .banner.about::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,30,18,0) 50%,rgba(28,30,18,.34) 60%)}
+ .banner.about .words{z-index:1;color:#fff}
+ .banner.about .words h1,.banner.about .words p{color:#fff}
+}
+@media(orientation:landscape) and (max-width:1100px) and (max-height:500px){
+ .banner.about .words{margin-left:56%}
+ .banner.about>picture>img{object-position:58% 75%}
+}

@@ -173,8 +173,8 @@ a:hover{color:var(--brand)}
 .work figcaption{margin-top:12px;font:600 1.0625rem/1.4 Montserrat,Arial,sans-serif;color:var(--ink)}
 @media(max-width:700px){.work{grid-template-columns:1fr}.work img,.soon{aspect-ratio:4/3}}
 /* Our Services: one photo beside the short list */
-.services{margin-top:40px}
+.services{margin-top:0}
 .services img{aspect-ratio:1/1}
-.services h2{font-size:1.5rem;margin-bottom:.3em}
-.services p{margin-bottom:1.5em}
+.services h1{font-size:clamp(2.1rem,4vw,3rem);margin-bottom:.5em}
+.services p{margin-bottom:1.1em}
 .services .button{margin-top:4px}

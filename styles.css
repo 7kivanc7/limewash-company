@@ -134,11 +134,16 @@ a:hover{color:var(--brand)}
  .banner.about h1{font-size:clamp(2.1rem,3.7vw,3.4rem)}
 }
 @media(min-width:1101px),(orientation:landscape) and (max-width:1100px) and (max-height:500px){
- .banner.about::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,30,18,0) 50%,rgba(28,30,18,.34) 60%)}
+ .banner.about::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,30,18,0) 22%,rgba(28,30,18,.07) 34%,rgba(28,30,18,.25) 50%,rgba(28,30,18,.33) 62%,rgba(28,30,18,.36))}
  .banner.about .words{z-index:1;color:#fff}
  .banner.about .words h1,.banner.about .words p{color:#fff}
 }
 @media(orientation:landscape) and (max-width:1100px) and (max-height:500px){
  .banner.about .words{margin-left:56%}
  .banner.about>picture>img{object-position:58% 75%}
+}
+@media(max-width:700px) and (orientation:portrait){
+ .banner.about::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(28,30,18,.36) calc(100% - 128vw),rgba(28,30,18,0) calc(100% - 92vw))}
+ .banner.about .words{z-index:1}
+ .banner.about .words h1,.banner.about .words p{color:#fff}
 }

@@ -87,12 +87,14 @@ a:hover{color:var(--brand)}
 @media(max-width:700px) and (orientation:portrait){
  .banner.home,.banner.about{overflow:hidden}
  .banner.home>picture>img,.banner.about>picture>img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 100%}
- .banner.home .words,.banner.about .words{position:relative;inset:auto;background:none;padding:30px var(--edge) 91vw}
- .banner.about .words{padding-bottom:95vw}
- .contact{position:relative;display:block;min-height:178vw;overflow:hidden}
- .contact>img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-position:62% 100%}
- .contact::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(30,32,18,.62),rgba(30,32,18,.5) 45%,rgba(30,32,18,0) 62%)}
- .contact .details{position:relative;z-index:2;padding:30px var(--edge) 0;color:#fff}
+ .banner.home>picture>img{inset:auto auto -5vw -8vw;width:135vw;max-width:none;height:calc(100% + 5vw)}
+ .banner.about>picture>img{inset:auto auto -4vw -10vw;width:125vw;max-width:none;height:calc(100% + 4vw)}
+ .banner.home .words,.banner.about .words{position:relative;inset:auto;background:none;padding:30px var(--edge) calc(110vw - 46px)}
+ .banner.about .words{padding-bottom:110vw}
+ .contact{position:relative;display:block;min-height:0;overflow:hidden}
+ .contact>img{position:absolute;inset:auto auto -12vw -33vw;width:143.2vw;max-width:none;height:215vw;aspect-ratio:auto}
+ .contact::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(30,32,18,.62),rgba(30,32,18,.5) 245px,rgba(30,32,18,0) 360px)}
+ .contact .details{position:relative;z-index:2;padding:30px var(--edge) 86vw;color:#fff}
  .contact h1{margin-bottom:.3em}
  .contact h1,.contact .details a{color:#fff}
  .contact .details p{margin-bottom:.7em}

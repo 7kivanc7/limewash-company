@@ -120,7 +120,7 @@
   };
 
   // Photos: an expand button on each one opens it full screen. Swiping goes on through every photo
-  // in Limewash and Paintwork (never the video), and past the last one it lands on Colours.
+  // in Limewash and Paintwork, then (on upright screens) the video, and past that it lands on Colours.
   const setUpPhotos = () => {
     const figures = [...document.querySelectorAll('.work figure')];
     if (!figures.length) return;
@@ -141,6 +141,15 @@
       slide.append(img); track.append(slide);
       return slide;
     });
+    const upright = matchMedia('(orientation:portrait)');
+    const film = document.createElement('div');
+    film.className = 'slide film';
+    film.innerHTML = '<video muted loop playsinline preload="none" poster="images/video-start.jpg" aria-label="Slow pan across a cloudy grey limewash wall"></video><img src="images/logo.png" alt="The LimeWash Company">';
+    track.append(film);
+    const video = film.firstChild;
+    video.muted = true;
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) video.controls = true;
+    const slideCount = () => figures.length + (upright.matches ? 1 : 0);
     const end = document.createElement('div');
     end.className = 'slide end';
     end.textContent = 'Colours';
@@ -149,6 +158,16 @@
 
     let at = 0, opened = 0, leaving = false, ownBack = null;
     const label = () => {
+      const onFilm = at === figures.length;
+      box.classList.toggle('onfilm', onFilm);
+      if (at >= figures.length - 2 && upright.matches && !video.src) { video.src = 'video/limewash-wall.mp4'; video.preload = 'auto'; }
+      if (onFilm) {
+        if (!video.controls) video.play().catch(() => {});
+        box.querySelector('.prev').hidden = false;
+        return;
+      }
+      video.pause();
+      if (video.currentTime) video.currentTime = 0;
       name.textContent = figures[at].querySelector('figcaption').textContent;
       count.textContent = `${at + 1} / ${figures.length}`;
       box.querySelector('.prev').hidden = at === 0;
@@ -171,11 +190,11 @@
     };
     const shut = then => {
       box.classList.add('going');
-      setTimeout(() => { box.close(); root.classList.remove('viewing'); }, 220);
+      setTimeout(() => { video.pause(); box.close(); root.classList.remove('viewing'); }, 220);
       down = false;
       then();
     };
-    const toPhoto = () => { if (at !== opened) { figures[at].scrollIntoView({ block: 'center', behavior: 'instant' }); update(); } };
+    const toPhoto = () => { if (at !== opened) { figures[Math.min(at, figures.length - 1)].scrollIntoView({ block: 'center', behavior: 'instant' }); update(); } };
     const close = () => {
       if (leaving) return;
       leaving = true;
@@ -199,11 +218,17 @@
     track.addEventListener('scroll', () => {
       if (leaving || !box.open) return;
       const place = track.scrollLeft / track.clientWidth;
-      if (place > figures.length - .4) { toColours(); return; }
-      const i = Math.min(figures.length - 1, Math.round(place));
+      if (place > slideCount() - .4) { toColours(); return; }
+      const i = Math.min(slideCount() - 1, Math.round(place));
       if (i !== at) { at = i; label(); }
     }, { passive: true });
-    new ResizeObserver(() => { if (box.open && !leaving) jump(); }).observe(track);
+    new ResizeObserver(() => {
+      if (!box.open || leaving) return;
+      if (at >= slideCount()) { at = slideCount() - 1; label(); }   // turned sideways on the video, which is upright only
+      jump();
+    }).observe(track);
+    // iPhones in Low Power Mode only allow video after a touch
+    track.addEventListener('touchend', () => { if (at === figures.length && video.paused && !video.controls) video.play().catch(() => {}); }, { passive: true });
     box.querySelector('.close').addEventListener('click', close);
     box.querySelector('.prev').addEventListener('click', () => step(-1));
     box.querySelector('.fwd').addEventListener('click', () => step(1));

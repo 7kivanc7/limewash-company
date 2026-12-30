@@ -222,6 +222,12 @@ a:hover{color:var(--brand)}
 .viewer .track::-webkit-scrollbar{display:none}
 .viewer .slide{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;padding:64px 0 76px}
 .viewer .slide img{width:100%;height:100%;min-height:0;object-fit:contain;user-select:none}
+.viewer .film{position:relative;padding:0;background:#85868a}
+.viewer .film video{display:block;width:100%;height:100%;object-fit:cover}
+.viewer .film img{position:absolute;inset:0;margin:auto;width:min(50vw,360px);height:auto;aspect-ratio:960/295;pointer-events:none}
+.viewer.onfilm .info{visibility:hidden}
+.viewer.onfilm button:not(:hover){background:rgba(28,27,26,.55)}
+@media(orientation:landscape){.viewer .film{display:none}}
 .viewer .end{font:700 clamp(2.4rem,9vw,4rem) Montserrat,Arial,sans-serif;color:var(--logo);background:#fff}
 .viewer .info{position:absolute;left:0;right:0;bottom:24px;max-width:none;margin:0;padding:0 20px;display:flex;justify-content:center;gap:14px;pointer-events:none}
 .viewer .info b{font:600 1.0625rem/1.5 Montserrat,Arial,sans-serif}

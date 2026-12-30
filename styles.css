@@ -200,7 +200,8 @@ a:hover{color:var(--brand)}
 /* video between Limewash and Paintwork: upright screens only, filling the screen; left out in landscape and on computers */
 .clip{display:none}
 @media(orientation:portrait){
- .clip{display:block;scroll-margin-top:var(--bar,0px);background:#85868a}
+ .clip{display:block;position:relative;scroll-margin-top:var(--bar,0px);background:#85868a}
  .clip video{display:block;width:100%;height:calc(100vh - var(--bar,0px));height:calc(100svh - var(--bar,0px));object-fit:cover}
+ .clip-logo{position:absolute;top:clamp(18px,3.2vh,36px);left:0;right:0;margin:0 auto;width:min(62vw,420px);pointer-events:none}
  .clip video::-webkit-media-controls-start-playback-button{display:none!important}
 }

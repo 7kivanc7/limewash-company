@@ -1,7 +1,8 @@
 // Joins the tabs into one continuous feed, in this order.
 // Each page is still its own .html file: edit those as usual and the feed follows.
 {
-  const ORDER = ['home', 'limewash', 'paintwork', 'colours', 'about-us', 'contact-us'];
+  const ORDER = ['home', 'limewash', 'paintwork', 'colours', 'about-us', 'contact-us', 'thanks'];
+  const LAST = 'thanks';   // closing screen: comes after the footer, hides the menu, not a tab
   const nameOf = url => (new URL(url, location.href).pathname.split('/').pop() || '').replace(/\.html$/, '');
   const start = ORDER.indexOf(nameOf(location.href));
   const root = document.documentElement, main = document.getElementById('main');
@@ -31,6 +32,8 @@
     for (const p of pages) if (p.el.getBoundingClientRect().top <= line) page = p;
     if (page === current) return;
     current = page;
+    root.classList.toggle('ending', page.name === LAST);
+    if (page.name === LAST) return;
     document.title = page.title;
     history.replaceState(null, '', page.name + '.html');
     nav.querySelectorAll('a').forEach(a => {
@@ -46,7 +49,7 @@
     if (touching || !down || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
     const bar = parseFloat(root.style.getPropertyValue('--bar'));
     const page = pages.slice(1).find(p => {
-      const top = p.el.getBoundingClientRect().top - bar;
+      const top = p.el.getBoundingClientRect().top - (p.name === LAST ? 0 : bar);
       return top > 2 && top < innerHeight * .35;
     });
     if (page) page.el.scrollIntoView({ behavior: 'smooth' });
@@ -68,7 +71,10 @@
     }));
     history.scrollRestoration = 'manual';
     main.append(wrap(ORDER[start], document.title, [...main.children]));
-    main.append(...parts.map(p => wrap(p.name, p.title, p.nodes)));
+    for (const p of parts) {
+      const el = wrap(p.name, p.title, p.nodes);
+      if (p.name === LAST) { el.classList.add('last'); document.querySelector('.foot').after(el); } else main.append(el);
+    }
     root.classList.add('feed');
     measure();
     update();

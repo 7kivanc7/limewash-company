@@ -172,6 +172,8 @@ a:hover{color:var(--brand)}
 .soon{display:grid;place-items:center;background:var(--stone);color:var(--grey)}
 .work figcaption{margin-top:12px;font:600 1.0625rem/1.4 Montserrat,Arial,sans-serif;color:var(--ink)}
 @media(max-width:700px){.work{grid-template-columns:1fr}.work img,.soon{aspect-ratio:4/3}}
+.closeups{grid-template-columns:repeat(4,1fr)}
+@media(max-width:700px){.closeups{grid-template-columns:1fr 1fr}.closeups img{aspect-ratio:4/5}}
 /* Our Services: one photo beside the short list */
 .services{margin-top:0}
 .services img{aspect-ratio:1/1}

@@ -63,7 +63,7 @@
 
   const build = async () => {
     const parts = await Promise.all(ORDER.slice(start + 1).map(async name => {
-      const res = await fetch(name + '.html');
+      const res = await fetch(name + '.html', { cache: 'no-cache' });
       if (!res.ok) throw new Error(name);
       const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
       doc.querySelectorAll('#main img').forEach(i => { i.loading = 'lazy'; });
@@ -96,6 +96,12 @@
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href]');
       if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.origin !== location.origin || a.hash) return;
+      // "Reload" on the closing screen: fetch a fresh copy of the home page, then open it
+      if (a.closest('.last')) {
+        e.preventDefault();
+        fetch(a.href, { cache: 'reload' }).catch(() => {}).finally(() => { location.href = a.href; });
+        return;
+      }
       const page = pages.find(p => p.name === nameOf(a.href));
       if (!page) return;
       e.preventDefault();

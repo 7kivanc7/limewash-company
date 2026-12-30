@@ -121,10 +121,21 @@
     const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
     document.querySelectorAll('.clip video').forEach(v => {
       v.muted = true;
-      v.src = new URL(v.getAttribute('src'), location.href).href;   // reload it here: copies brought in from another page refuse to play
-      if (calm) { v.controls = true; return; }   // visitor has asked their device for less movement
       let seen = false;
       const play = () => { if (seen && v.paused) v.play().catch(() => {}); };
+      // Upright phones get the upright video, wider screens the wide one; swap when the phone is turned.
+      // (Setting the address here also matters because copies brought in from another page refuse to play.)
+      const upright = matchMedia('(max-width:700px) and (orientation:portrait)');
+      const files = { tall: [v.getAttribute('src'), v.getAttribute('poster')], wide: [v.dataset.wide, v.dataset.widePoster] };
+      const choose = () => {
+        const [src, poster] = upright.matches || !files.wide[0] ? files.tall : files.wide;
+        v.poster = poster;
+        v.src = new URL(src, location.href).href;
+      };
+      choose();
+      upright.addEventListener('change', () => { choose(); play(); });
+      if (calm) v.controls = true;   // visitor has asked their device for less movement
+      if (calm) return;
       new IntersectionObserver(list => { if (list.some(e => e.isIntersecting)) v.preload = 'auto'; }, { rootMargin: '150% 0px' }).observe(v);
       new IntersectionObserver(list => {
         const e = list[list.length - 1];   // the newest position, when several arrive at once

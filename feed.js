@@ -48,11 +48,12 @@
   const settle = () => {
     if (touching || !down || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
     const bar = parseFloat(root.style.getPropertyValue('--bar'));
-    const page = pages.slice(1).find(p => {
-      const top = p.el.getBoundingClientRect().top - (p.name === LAST ? 0 : bar);
+    const stops = [...pages.slice(1).map(p => p.el), ...document.querySelectorAll('.clip')];
+    const stop = stops.find(el => {
+      const top = el.getBoundingClientRect().top - (el.classList.contains('last') ? 0 : bar);
       return top > 2 && top < innerHeight * .35;
     });
-    if (page) page.el.scrollIntoView({ behavior: 'smooth' });
+    if (stop) stop.scrollIntoView({ behavior: 'smooth' });
   };
   const settleSoon = () => { clearTimeout(timer); timer = setTimeout(settle, 160); };
 
@@ -115,5 +116,27 @@
     });
   };
 
-  if (start >= 0 && start < ORDER.length - 1) build().catch(() => {});   // if anything fails, the page simply stays as it is
+  // Videos start by themselves when scrolled onto, and rewind once out of sight
+  const watchVideos = () => {
+    const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    document.querySelectorAll('.clip video').forEach(v => {
+      v.muted = true;
+      v.src = new URL(v.getAttribute('src'), location.href).href;   // reload it here: copies brought in from another page refuse to play
+      if (calm) { v.controls = true; return; }   // visitor has asked their device for less movement
+      let seen = false;
+      const play = () => { if (seen && v.paused) v.play().catch(() => {}); };
+      new IntersectionObserver(list => { if (list.some(e => e.isIntersecting)) v.preload = 'auto'; }, { rootMargin: '150% 0px' }).observe(v);
+      new IntersectionObserver(list => {
+        const e = list[list.length - 1];   // the newest position, when several arrive at once
+        seen = e.intersectionRatio >= .3;
+        if (seen) play(); else v.pause();
+        if (!e.isIntersecting && v.currentTime) v.currentTime = 0;
+      }, { threshold: [0, .3] }).observe(v);
+      v.addEventListener('canplay', play);
+      // iPhones in Low Power Mode only allow video after a touch
+      addEventListener('touchend', play, { passive: true });
+    });
+  };
+
+  if (start >= 0 && start < ORDER.length - 1) build().catch(() => {}).finally(watchVideos);   // if anything fails, the page simply stays as it is
 }

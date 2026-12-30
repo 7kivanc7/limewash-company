@@ -9,6 +9,7 @@
   const head = document.querySelector('.head'), nav = document.querySelector('.nav');
   const pages = [];   // {name, title, el} for every tab now in the feed
   let current = null;
+  let viewer = null;   // full-screen photo viewer, once set up
 
   const wrap = (name, title, nodes) => {
     const el = document.createElement('div');
@@ -46,6 +47,7 @@
   // glide the last bit so it fills the screen. It never pulls back upwards.
   let touching = false, lastY = 0, down = false, timer;
   const settle = () => {
+    if (viewer && viewer.open) return;
     if (touching || !down || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
     const bar = parseFloat(root.style.getPropertyValue('--bar'));
     const stops = [...pages.slice(1).map(p => p.el), ...document.querySelectorAll('.clip')];
@@ -111,8 +113,118 @@
       show(page);
     });
     addEventListener('popstate', () => {
+      if (viewer && viewer.backPressed()) return;
       const page = pages.find(p => p.name === nameOf(location.href));
       if (page) show(page); else location.reload();
+    });
+  };
+
+  // Photos: an expand button on each one opens it full screen. Swiping goes on through every photo
+  // in Limewash and Paintwork (never the video), and past the last one it lands on Colours.
+  const setUpPhotos = () => {
+    const figures = [...document.querySelectorAll('.work figure')];
+    if (!figures.length) return;
+    const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const box = document.createElement('dialog');
+    box.className = 'viewer';
+    box.setAttribute('aria-label', 'Photos');
+    box.innerHTML = `<div class="track" tabindex="-1"></div>
+      <p class="info" aria-live="polite"><b></b><span></span></p>
+      <button class="close" type="button" aria-label="Close photos">${icon('M6 6l12 12M18 6L6 18')}</button>
+      <button class="prev" type="button" aria-label="Previous photo">${icon('M15 5l-7 7 7 7')}</button>
+      <button class="fwd" type="button" aria-label="Next photo">${icon('M9 5l7 7-7 7')}</button>`;
+    const track = box.querySelector('.track'), name = box.querySelector('b'), count = box.querySelector('.info span');
+    const slides = figures.map(fig => {
+      const slide = document.createElement('div'), img = document.createElement('img'), from = fig.querySelector('img');
+      slide.className = 'slide';
+      img.alt = from.alt; img.dataset.src = from.src; img.draggable = false;
+      slide.append(img); track.append(slide);
+      return slide;
+    });
+    const end = document.createElement('div');
+    end.className = 'slide end';
+    end.textContent = 'Colours';
+    track.append(end);
+    document.body.append(box);
+
+    let at = 0, opened = 0, leaving = false, ownBack = null;
+    const label = () => {
+      name.textContent = figures[at].querySelector('figcaption').textContent;
+      count.textContent = `${at + 1} / ${figures.length}`;
+      box.querySelector('.prev').hidden = at === 0;
+      for (const i of [at, at + 1, at - 1]) {
+        const img = slides[i] && slides[i].firstChild;
+        if (img && !img.src) img.src = img.dataset.src;
+      }
+    };
+    const jump = () => track.scrollTo({ left: at * track.clientWidth, behavior: 'instant' });
+    const step = by => track.scrollTo({ left: (at + by) * track.clientWidth, behavior: 'smooth' });
+    const open = i => {
+      if (box.open) return;
+      at = opened = i; leaving = false;
+      box.classList.remove('going');
+      label();
+      root.classList.add('viewing');
+      box.showModal();
+      jump();
+      history.pushState(null, '', location.href);   // so the phone's Back closes the photos
+    };
+    const shut = then => {
+      box.classList.add('going');
+      setTimeout(() => { box.close(); root.classList.remove('viewing'); }, 220);
+      down = false;
+      then();
+    };
+    const toPhoto = () => { if (at !== opened) { figures[at].scrollIntoView({ block: 'center', behavior: 'instant' }); update(); } };
+    const close = () => {
+      if (leaving) return;
+      leaving = true;
+      ownBack = () => shut(toPhoto);
+      history.back();
+    };
+    const toColours = () => {
+      leaving = true;
+      const page = pages.find(p => p.name === 'colours');
+      if (page) shut(() => show(page)); else location.href = 'colours.html';
+    };
+    viewer = {
+      get open() { return box.open; },
+      backPressed() {
+        if (ownBack) { const go = ownBack; ownBack = null; go(); return true; }
+        if (!box.open) return false;
+        if (!leaving) { leaving = true; shut(toPhoto); }
+        return true;
+      }
+    };
+    track.addEventListener('scroll', () => {
+      if (leaving || !box.open) return;
+      const place = track.scrollLeft / track.clientWidth;
+      if (place > figures.length - .4) { toColours(); return; }
+      const i = Math.min(figures.length - 1, Math.round(place));
+      if (i !== at) { at = i; label(); }
+    }, { passive: true });
+    new ResizeObserver(() => { if (box.open && !leaving) jump(); }).observe(track);
+    box.querySelector('.close').addEventListener('click', close);
+    box.querySelector('.prev').addEventListener('click', () => step(-1));
+    box.querySelector('.fwd').addEventListener('click', () => step(1));
+    box.addEventListener('cancel', e => { e.preventDefault(); close(); });
+    box.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    });
+
+    figures.forEach((fig, i) => {
+      const img = fig.querySelector('img'), shot = document.createElement('div'), button = document.createElement('button');
+      shot.className = 'shot';
+      button.className = 'expand'; button.type = 'button';
+      button.setAttribute('aria-label', 'Expand photo: ' + fig.querySelector('figcaption').textContent);
+      button.innerHTML = '<span>Expand image</span>' + icon('M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7');
+      img.before(shot);
+      shot.append(img, button);
+      // On a phone, show the words while the button is touched, and for a moment before it opens
+      button.addEventListener('touchstart', () => button.classList.add('touched'), { passive: true });
+      for (const t of ['touchend', 'touchcancel']) button.addEventListener(t, () => setTimeout(() => button.classList.remove('touched'), 400), { passive: true });
+      shot.addEventListener('click', () => { if (!box.open) setTimeout(open, button.classList.contains('touched') ? 220 : 0, i); });
     });
   };
 
@@ -138,5 +250,5 @@
     });
   };
 
-  if (start >= 0 && start < ORDER.length - 1) build().catch(() => {}).finally(watchVideos);   // if anything fails, the page simply stays as it is
+  if (start >= 0 && start < ORDER.length - 1) build().catch(() => {}).finally(() => { watchVideos(); setUpPhotos(); });   // if anything fails, the page simply stays as it is
 }

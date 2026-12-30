@@ -205,3 +205,36 @@ a:hover{color:var(--brand)}
  .clip-logo{position:absolute;inset:0;margin:auto;width:min(50vw,360px);height:auto;aspect-ratio:960/295;pointer-events:none}
  .clip video::-webkit-media-controls-start-playback-button{display:none!important}
 }
+/* expand button on photos, and the full-screen viewer it opens (feed.js) */
+.shot{position:relative;cursor:zoom-in}
+.expand{position:absolute;right:10px;bottom:10px;height:44px;padding:0 12px;border:0;border-radius:22px;display:flex;align-items:center;background:rgba(28,27,26,.55);color:#fff;font:500 .9375rem/1 Roboto,Arial,sans-serif;white-space:nowrap;cursor:inherit;transition:background .2s;-webkit-tap-highlight-color:transparent}
+.expand svg{flex:none;width:20px;height:20px}
+.expand span{max-width:0;overflow:hidden;opacity:0;transition:max-width .25s,opacity .2s,margin .25s}
+.expand.touched,.expand:focus-visible{background:var(--logo)}
+.expand.touched span,.expand:focus-visible span{max-width:120px;margin:0 9px 0 4px;opacity:1}
+@media(hover:hover){.expand:hover{background:var(--logo)}.expand:hover span{max-width:120px;margin:0 9px 0 4px;opacity:1}}
+@media(prefers-reduced-motion:reduce){.expand,.expand span{transition:none}}
+.expand:focus-visible{outline-color:#fff}
+.viewing{overflow:hidden}
+.viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#1c1b1a;color:#fff;overflow:hidden;transition:opacity .2s}
+.viewer.going{opacity:0;pointer-events:none}
+.viewer .track{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-x pinch-zoom;outline:0}
+.viewer .track::-webkit-scrollbar{display:none}
+.viewer .slide{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;padding:64px 0 76px}
+.viewer .slide img{width:100%;height:100%;min-height:0;object-fit:contain;user-select:none}
+.viewer .end{font:700 clamp(2.4rem,9vw,4rem) Montserrat,Arial,sans-serif;color:var(--logo);background:#fff}
+.viewer .info{position:absolute;left:0;right:0;bottom:24px;max-width:none;margin:0;padding:0 20px;display:flex;justify-content:center;gap:14px;pointer-events:none}
+.viewer .info b{font:600 1.0625rem/1.5 Montserrat,Arial,sans-serif}
+.viewer .info span{color:#c9c6c2}
+.viewer button{position:absolute;width:48px;height:48px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+.viewer button[hidden]{display:none}
+.viewer button:hover{background:var(--logo)}
+.viewer button:focus-visible{outline-color:#fff}
+.viewer button svg{width:24px;height:24px}
+.viewer .close{top:10px;right:12px}
+.viewer .prev,.viewer .fwd{top:calc(50% - 24px)}
+.viewer .prev{left:16px}
+.viewer .fwd{right:16px}
+@media(hover:none) and (pointer:coarse){.viewer .prev,.viewer .fwd{display:none}}
+@media(max-height:500px){.viewer .slide{padding:8px 0 40px}.viewer .info{bottom:8px}}
+@media(prefers-reduced-motion:reduce){.viewer{transition:none}}

@@ -47,10 +47,9 @@
   let touching = false, lastY = 0, down = false, timer;
   const settle = () => {
     if (touching || !down || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-    const bar = parseFloat(root.style.getPropertyValue('--bar'));
     const stops = [...pages.slice(1).map(p => p.el), ...document.querySelectorAll('.clip')];
     const stop = stops.find(el => {
-      const top = el.getBoundingClientRect().top - (el.classList.contains('last') ? 0 : bar);
+      const top = el.getBoundingClientRect().top - parseFloat(getComputedStyle(el).scrollMarginTop);
       return top > 2 && top < innerHeight * .35;
     });
     if (stop) stop.scrollIntoView({ behavior: 'smooth' });

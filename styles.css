@@ -197,8 +197,18 @@ a:hover{color:var(--brand)}
 .feed .head{transition:transform .35s}
 .feed.ending .head:not(:has(:focus-visible)){transform:translateY(-100%)}
 @media(prefers-reduced-motion:reduce){.feed .head{transition:none}}
-/* video between Limewash and Paintwork: fills a phone; on wide screens the whole upright video shows over a blurred backdrop */
-.clip{scroll-margin-top:var(--bar,0px);background:#85868a url(images/video-backdrop.jpg) center/cover;overflow:hidden}
-.clip video{display:block;margin:0 auto;width:auto;max-width:100%;height:calc(100vh - var(--bar,0px));height:calc(100svh - var(--bar,0px));aspect-ratio:9/16;object-fit:cover;box-shadow:0 0 60px rgba(30,30,32,.35)}
+/* video after Limewash: fills an upright phone; on wider screens it stands beside the "Like what you see?" words */
+.split{background:var(--stone);overflow:hidden}
+.clip{scroll-margin-top:var(--bar,0px)}
+.clip video{display:block;width:100%;height:calc(100vh - var(--bar,0px));height:calc(100svh - var(--bar,0px));object-fit:cover}
 .clip video::-webkit-media-controls-start-playback-button{display:none!important}
-@media(max-width:700px) and (orientation:portrait){.clip video{width:100%;box-shadow:none}}
+@media(min-width:701px),(orientation:landscape){
+ .split{--tall:min(760px,calc(100vh - var(--bar,0px) - 2*var(--gap)));--gap:clamp(20px,5vh,56px);display:grid;grid-template-columns:auto minmax(0,440px);justify-content:center;align-items:center;gap:clamp(36px,8vw,120px);padding:var(--gap) var(--edge)}
+ .split .band{order:2;padding:0;text-align:left;background:none}
+ .split .band .wrap{padding:0}
+ .split .band h2{font-size:clamp(1.7rem,4vw,3rem)}
+ .split .band p{margin-inline:0;font-size:1.1875rem}
+ .split .band .button{margin-top:24px}
+ .clip{scroll-margin-top:calc(var(--bar,0px) + var(--gap))}
+ .clip video{height:var(--tall);width:calc(var(--tall)*9/16);border-radius:4px;box-shadow:0 18px 50px rgba(43,41,39,.22)}
+}

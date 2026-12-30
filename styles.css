@@ -197,8 +197,10 @@ a:hover{color:var(--brand)}
 .feed .head{transition:transform .35s}
 .feed.ending .head:not(:has(:focus-visible)){transform:translateY(-100%)}
 @media(prefers-reduced-motion:reduce){.feed .head{transition:none}}
-/* video between Limewash and Paintwork: fills a phone; on wide screens the whole upright video shows over a blurred backdrop */
-.clip{scroll-margin-top:var(--bar,0px);background:#85868a url(images/video-backdrop.jpg) center/cover;overflow:hidden}
-.clip video{display:block;margin:0 auto;width:auto;max-width:100%;height:calc(100vh - var(--bar,0px));height:calc(100svh - var(--bar,0px));aspect-ratio:9/16;object-fit:cover;box-shadow:0 0 60px rgba(30,30,32,.35)}
-.clip video::-webkit-media-controls-start-playback-button{display:none!important}
-@media(max-width:700px) and (orientation:portrait){.clip video{width:100%;box-shadow:none}}
+/* video between Limewash and Paintwork: upright screens only, filling the screen; left out in landscape and on computers */
+.clip{display:none}
+@media(orientation:portrait){
+ .clip{display:block;scroll-margin-top:var(--bar,0px);background:#85868a}
+ .clip video{display:block;width:100%;height:calc(100vh - var(--bar,0px));height:calc(100svh - var(--bar,0px));object-fit:cover}
+ .clip video::-webkit-media-controls-start-playback-button{display:none!important}
+}

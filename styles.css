@@ -197,7 +197,7 @@ a:hover{color:var(--brand)}
 .feed .head{transition:transform .35s}
 .feed.ending .head:not(:has(:focus-visible)){transform:translateY(-100%)}
 @media(prefers-reduced-motion:reduce){.feed .head{transition:none}}
-/* video between Limewash and Paintwork: upright screens only, filling the screen; left out in landscape and on computers */
+/* video at the end of Paintwork, just before Colours: upright screens only, filling the screen; left out in landscape and on computers */
 .clip{display:none}
 @media(orientation:portrait){
  .clip{display:block;position:relative;scroll-margin-top:var(--bar,0px);background:#85868a}

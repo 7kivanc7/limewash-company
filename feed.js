@@ -20,7 +20,7 @@
 
   // The logo scrolls away and the menu row sticks to the top
   const measure = () => {
-    const above = Math.max(0, nav.offsetTop - head.offsetTop - 8);
+    const above = Math.max(0, nav.getBoundingClientRect().top - head.getBoundingClientRect().top - 8);
     root.style.setProperty('--head-top', -above + 'px');
     root.style.setProperty('--bar', head.offsetHeight - above + 'px');
   };

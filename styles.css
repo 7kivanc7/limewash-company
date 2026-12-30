@@ -200,5 +200,11 @@ a:hover{color:var(--brand)}
 /* video between Limewash and Paintwork: fills a phone; on wide screens the whole upright video shows over a blurred backdrop */
 .clip{scroll-margin-top:var(--bar,0px);background:#85868a url(images/video-backdrop.jpg) center/cover;overflow:hidden}
 .clip video{display:block;margin:0 auto;width:auto;max-width:100%;height:calc(100vh - var(--bar,0px));height:calc(100svh - var(--bar,0px));aspect-ratio:9/16;object-fit:cover;box-shadow:0 0 60px rgba(30,30,32,.35)}
-.clip video::-webkit-media-controls-start-playback-button{display:none!important}
-@media(max-width:700px) and (orientation:portrait){.clip video{width:100%;box-shadow:none}}
+.player{position:relative;width:fit-content;max-width:100%;margin:0 auto}
+.play{position:absolute;inset:0;margin:auto;width:84px;height:84px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--logo);color:#fff;cursor:pointer;box-shadow:0 6px 24px rgba(30,30,32,.35);transition:opacity .2s,transform .2s}
+.play svg{width:44px;height:44px}
+.play:hover{background:var(--brand);transform:scale(1.06)}
+.play:focus-visible{outline-color:#fff}
+.playing .play{opacity:0;pointer-events:none}
+.playing video{cursor:pointer}
+@media(max-width:700px) and (orientation:portrait){.player{width:100%}.clip video{width:100%;box-shadow:none}}

@@ -95,7 +95,7 @@
     }, { passive: true });
     addEventListener('resize', measure);
 
-    const rewind = new Audio('audio/rewind.mp3?v=2');   // sound for the "Reload" button
+    const rewind = new Audio('audio/rewind.mp3?v=3');   // sound for the "Reload" button
     rewind.preload = 'auto';
     let leaving = false;
     addEventListener('pageshow', () => { leaving = false; });   // Back button: let it be pressed again

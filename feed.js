@@ -95,7 +95,7 @@
     }, { passive: true });
     addEventListener('resize', measure);
 
-    const rewind = new Audio('audio/rewind.mp3');   // sound for the "Reload" button
+    const rewind = new Audio('audio/rewind.mp3?v=2');   // sound for the "Reload" button
     rewind.preload = 'auto';
     let leaving = false;
     addEventListener('pageshow', () => { leaving = false; });   // Back button: let it be pressed again
@@ -104,20 +104,32 @@
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href]');
       if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.origin !== location.origin || a.hash) return;
-      // "Reload" on the closing screen: play the DJ rewind, fetch a fresh copy of the home page, then open it
+      // "Reload" on the closing screen: fly back up to a DJ rewind, fetch a fresh copy of the home page, then open it
       if (a.closest('.last')) {
         e.preventDefault();
         if (leaving) return;
         leaving = true;
-        // The record gets pulled back first; if the sound can't play, the page still reloads
+        // The page flies up to the top while the record is pulled back, then reloads there.
+        // If the sound can't play, it still flies up and reloads.
         const spun = new Promise(done => {
           rewind.onended = rewind.onerror = done;
           setTimeout(done, 2500);
           rewind.currentTime = 0;
           rewind.play().catch(done);
         });
+        const flown = new Promise(done => {
+          const from = scrollY, began = performance.now();
+          const time = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 1300;
+          const step = now => {
+            const t = time ? Math.min(1, Math.max(0, now - began) / time) : 1;
+            const eased = t < .2 ? 5 * t * t : 1 - 1.25 * (1 - t) * (1 - t);   // off quickly, slowing as the record does
+            scrollTo({ top: from * (1 - eased), behavior: 'instant' });
+            if (t < 1) requestAnimationFrame(step); else done();
+          };
+          step(began);
+        });
         const fresh = fetch(a.href, { cache: 'reload' }).catch(() => {});
-        Promise.all([spun, fresh]).then(() => { location.href = a.href; });
+        Promise.all([spun, flown, fresh]).then(() => { location.href = a.href; });
         return;
       }
       const page = pages.find(p => p.name === nameOf(a.href));

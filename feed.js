@@ -95,14 +95,29 @@
     }, { passive: true });
     addEventListener('resize', measure);
 
+    const rewind = new Audio('audio/rewind.mp3');   // sound for the "Reload" button
+    rewind.preload = 'auto';
+    let leaving = false;
+    addEventListener('pageshow', () => { leaving = false; });   // Back button: let it be pressed again
+
     // Links to a tab already in the feed glide there instead of loading a page
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href]');
       if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.origin !== location.origin || a.hash) return;
-      // "Reload" on the closing screen: fetch a fresh copy of the home page, then open it
+      // "Reload" on the closing screen: play the DJ rewind, fetch a fresh copy of the home page, then open it
       if (a.closest('.last')) {
         e.preventDefault();
-        fetch(a.href, { cache: 'reload' }).catch(() => {}).finally(() => { location.href = a.href; });
+        if (leaving) return;
+        leaving = true;
+        // The record gets pulled back first; if the sound can't play, the page still reloads
+        const spun = new Promise(done => {
+          rewind.onended = rewind.onerror = done;
+          setTimeout(done, 2500);
+          rewind.currentTime = 0;
+          rewind.play().catch(done);
+        });
+        const fresh = fetch(a.href, { cache: 'reload' }).catch(() => {});
+        Promise.all([spun, fresh]).then(() => { location.href = a.href; });
         return;
       }
       const page = pages.find(p => p.name === nameOf(a.href));
